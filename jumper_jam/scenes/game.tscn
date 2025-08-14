@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://beehengc0gtnj"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_i8a37"]
+[ext_resource type="PackedScene" uid="uid://r5xtrvilu3nf" path="res://scenes/player.tscn" id="2_f4osg"]
+[ext_resource type="PackedScene" uid="uid://c6wmplph3vikx" path="res://scenes/level_generator.tscn" id="3_jpe67"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_i8a37")
+
+[node name="Player" parent="." instance=ExtResource("2_f4osg")]
+position = Vector2(271, 801)
+
+[node name="LevelGenerator" parent="." instance=ExtResource("3_jpe67")]
