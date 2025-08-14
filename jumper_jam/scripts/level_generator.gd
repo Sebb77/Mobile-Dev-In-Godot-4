@@ -25,7 +25,7 @@ func _ready():
 
 	generate_level(start_platform_y, true)
 
-func _process(delta):
+func _process(_delta):
 	if player:
 		var py = player.global_position.y
 		var end_of_level_pos = start_platform_y - (generated_platform_count * y_distance_bet_platforms)
@@ -48,7 +48,7 @@ func generate_level(start_y: float, generate_ground: bool):
 	var max_x_position = viewport_size.x - platform_width
 	for i in range(level_size):
 		var rand_x = randf_range(0, max_x_position)
-		var location:Vector2
+		var location:Vector2 = Vector2.ZERO
 		
 		location.x = rand_x
 		location.y = start_y - (y_distance_bet_platforms * i)

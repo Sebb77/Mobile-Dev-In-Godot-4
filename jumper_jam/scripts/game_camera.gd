@@ -1,5 +1,8 @@
 extends Camera2D
 
+@onready var destroyer = $Destroyer
+@onready var destroyer_shape = $Destroyer/CollisionShape2D
+
 var player: Player = null
 var viewport_size
 var limit_distance = 420
@@ -12,12 +15,24 @@ func _ready():
 	limit_left = 0
 	limit_right = viewport_size.x
 	
-func _process(delta):
+	destroyer.position.y = viewport_size.y
+	var rect_shape = RectangleShape2D.new()
+	var rect_shape_size = Vector2(viewport_size.x, 200)
+	rect_shape.set_size(rect_shape_size)
+	destroyer_shape.shape = rect_shape
+	
+func _process(_delta):
 	if player:
 		if limit_bottom > player.global_position.y + limit_distance:
-			limit_bottom = player.global_position.y + limit_distance
+			limit_bottom = int(player.global_position.y + limit_distance)
 
-func _physics_process(delta):
+	var overlapping_areas = destroyer.get_overlapping_areas()
+	if overlapping_areas.size() > 0:
+		for platform in overlapping_areas:
+			if platform is Platform:
+				platform.queue_free()
+			
+func _physics_process(_delta):
 	if player:
 		global_position.y = player.global_position.y
 	
