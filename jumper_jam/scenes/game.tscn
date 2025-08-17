@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://beehengc0gtnj"]
+[gd_scene load_steps=8 format=3 uid="uid://beehengc0gtnj"]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_i8a37"]
 [ext_resource type="PackedScene" uid="uid://c6wmplph3vikx" path="res://scenes/level_generator.tscn" id="3_jpe67"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dyoyeg47jc5nj" path="res://assets/textures/bg/Layer1.png" id="4_eomfw"]
 [ext_resource type="Texture2D" uid="uid://co8wo4uhr8baj" path="res://assets/textures/bg/Layer2.png" id="5_kg2rc"]
 [ext_resource type="Texture2D" uid="uid://dnkey3lexnwnk" path="res://assets/textures/bg/Layer3.png" id="6_gad6g"]
+[ext_resource type="PackedScene" uid="uid://7iqrffouhkso" path="res://scenes/hud.tscn" id="7_07rvv"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_i8a37")
@@ -39,10 +40,15 @@ scale = Vector2(0.675, 0.675)
 texture = ExtResource("6_gad6g")
 centered = false
 
-[node name="LevelGenerator" parent="." instance=ExtResource("3_jpe67")]
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="HUD" parent="UILayer" instance=ExtResource("7_07rvv")]
 
 [node name="GroundSprite" type="Sprite2D" parent="."]
 z_index = -10
 position = Vector2(295, 960)
 texture = ExtResource("3_n0nsr")
 offset = Vector2(0, -61)
+
+[node name="LevelGenerator" parent="." instance=ExtResource("3_jpe67")]

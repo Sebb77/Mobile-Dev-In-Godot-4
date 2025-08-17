@@ -23,8 +23,6 @@ func _ready():
 	start_platform_y = viewport_size.y - (y_distance_bet_platforms * 2)
 	generated_platform_count = 0
 
-	generate_level(start_platform_y, true)
-
 func _process(_delta):
 	if player:
 		var py = player.global_position.y
@@ -33,6 +31,9 @@ func _process(_delta):
 		if py <= threshold:
 			generate_level(end_of_level_pos, false)	
 
+func start_generation():
+	generate_level(start_platform_y, true)
+	
 func generate_level(start_y: float, generate_ground: bool):
 	# Generate the ground
 	var platform_width = 136
@@ -62,3 +63,9 @@ func create_patform(location: Vector2):
 	platform.global_position = location
 	platform_parent.add_child(platform)
 	return platform
+
+func reset_level():
+	generated_platform_count = 0
+	for platform in platform_parent.get_children():
+		if platform is Platform:
+			platform.queue_free()

@@ -1,0 +1,174 @@
+[gd_scene load_steps=11 format=3 uid="uid://b3l2i1mhbggnw"]
+
+[ext_resource type="Texture2D" uid="uid://bxdlvpxbbdmb4" path="res://assets/textures/ui/Box04.png" id="1_5pj50"]
+[ext_resource type="Script" path="res://scripts/base_screen.gd" id="1_f21ro"]
+[ext_resource type="Texture2D" uid="uid://xmfhwqlcoxi6" path="res://assets/textures/ui/Welldone.png" id="2_sabcl"]
+[ext_resource type="PackedScene" uid="uid://bl0cmf2yl5xar" path="res://scenes/screen_button.tscn" id="3_cl6do"]
+[ext_resource type="Texture2D" uid="uid://c2cnhyoli4p5i" path="res://assets/textures/ui/RestartBtn.png" id="4_47u3n"]
+[ext_resource type="Texture2D" uid="uid://cj43ee60jc0d0" path="res://assets/textures/ui/menuBtn.png" id="6_vl1w7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gmkub"]
+font_size = 60
+font_color = Color(0.156863, 0.156863, 0.156863, 1)
+
+[sub_resource type="Animation" id="Animation_vlv6n"]
+resource_name = "well_done"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackBG/Box/WellDone:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(13, 75), Vector2(13, 105)]
+}
+
+[sub_resource type="Animation" id="Animation_5vhdy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackBG/Box/WellDone:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(13, 90)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cnjv1"]
+_data = {
+"RESET": SubResource("Animation_5vhdy"),
+"well_done": SubResource("Animation_vlv6n")
+}
+
+[node name="GameOverScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f21ro")
+
+[node name="BlackBG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="Box" type="TextureRect" parent="BlackBG"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -251.0
+offset_top = -321.5
+offset_right = 251.0
+offset_bottom = 321.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5pj50")
+expand_mode = 1
+
+[node name="WellDone" type="TextureRect" parent="BlackBG/Box"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = 90.0
+offset_right = 489.0
+offset_bottom = 187.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sabcl")
+expand_mode = 1
+
+[node name="GameOverRestart" parent="BlackBG/Box" instance=ExtResource("3_cl6do")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = 120.5
+offset_right = -27.0
+offset_bottom = 233.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_47u3n")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="GameOverMenu" parent="BlackBG/Box" instance=ExtResource("3_cl6do")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0
+offset_top = 120.5
+offset_right = 140.0
+offset_bottom = 233.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_vl1w7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ScoreLabel" type="Label" parent="BlackBG/Box"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -97.5
+offset_right = 248.0
+offset_bottom = -11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score: 99999"
+label_settings = SubResource("LabelSettings_gmkub")
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="BlackBG/Box"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -22.5
+offset_right = 248.0
+offset_bottom = 63.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Best: 99999"
+label_settings = SubResource("LabelSettings_gmkub")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "well_done"
+libraries = {
+"": SubResource("AnimationLibrary_cnjv1")
+}
