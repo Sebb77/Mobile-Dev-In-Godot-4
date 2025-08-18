@@ -2,11 +2,13 @@ extends CanvasLayer
 
 signal start_game
 signal delete_level
+signal new_skin_purchased
 
 @onready var console = $Debug/ConsoleLog
 @onready var title_screen = $TitleScreen
 @onready var pause_screen = $PauseScreen
 @onready var game_over_screen = $GameOverScreen
+@onready var shop_screen = $ShopScreen
 @onready var go_score_label = $GameOverScreen/BlackBG/Box/ScoreLabel
 @onready var go_highscore_label = $GameOverScreen/BlackBG/Box/BestLabel
 
@@ -55,6 +57,16 @@ func _on_button_pressed(button):
 		"PauseClose":
 			await change_screen(null)
 			get_tree().paused = false
+			
+		"ShopClose":
+			await change_screen(title_screen)
+			
+		"TitleShop":
+			await change_screen(shop_screen)
+			
+		"ShopNewSkin":
+			new_skin_purchased.emit()
+			await change_screen(title_screen)
 			
 func change_screen(new_screen):
 	if current_screen:

@@ -1,0 +1,120 @@
+[gd_scene load_steps=9 format=3 uid="uid://dnvn4xwvinxtw"]
+
+[ext_resource type="Script" path="res://scripts/base_screen.gd" id="1_sh8a6"]
+[ext_resource type="Texture2D" uid="uid://cwrmeyjkvh5l5" path="res://assets/textures/ui/Box01.png" id="2_bb6ms"]
+[ext_resource type="PackedScene" uid="uid://bl0cmf2yl5xar" path="res://scenes/screen_button.tscn" id="3_by1r7"]
+[ext_resource type="Texture2D" uid="uid://l30jq6n78xp" path="res://assets/textures/ui/Closebtn.png" id="4_1mdhh"]
+[ext_resource type="Texture2D" uid="uid://bxdlvpxbbdmb4" path="res://assets/textures/ui/Box04.png" id="5_tiukp"]
+[ext_resource type="Texture2D" uid="uid://b5fubw1x0ivcy" path="res://assets/textures/character/Skin2Idle.png" id="6_8h7cf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cicoa"]
+font_size = 36
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hp28u"]
+font_size = 60
+font_color = Color(0.156863, 0.156863, 0.156863, 1)
+
+[node name="ShopScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sh8a6")
+
+[node name="Box" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -242.0
+offset_top = -363.5
+offset_right = 242.0
+offset_bottom = 363.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bb6ms")
+expand_mode = 1
+
+[node name="ShopClose" parent="Box" instance=ExtResource("3_by1r7")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -107.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("4_1mdhh")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ShopNewSkin" parent="Box" instance=ExtResource("3_by1r7")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -222.5
+offset_right = 185.0
+offset_bottom = 223.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_tiukp")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="Box/ShopNewSkin"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = -216.0
+offset_right = 131.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_8h7cf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Box/ShopNewSkin"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.5
+offset_top = -101.0
+offset_right = 80.5
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "New Skin"
+label_settings = SubResource("LabelSettings_cicoa")
+
+[node name="ShopLabel" type="Label" parent="Box"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -248.0
+offset_top = 29.0
+offset_right = 248.0
+offset_bottom = 115.0
+grow_horizontal = 2
+text = "THE SHOP"
+label_settings = SubResource("LabelSettings_hp28u")
+horizontal_alignment = 1

@@ -9,6 +9,7 @@ signal died
 
 @onready var animator = $AnimationPlayer
 @onready var collShape = $CollisionShape2D
+@onready var sprite = $Sprite2D
 
 var viewport_size
 var max_fall_velocity = 1000.0
@@ -17,6 +18,9 @@ var use_accelerometer = false
 var accelerometer_speed = 130
 
 var dead = false
+
+var skin_jump = "jump"
+var skin_fall = "fall"
 
 func _ready():
 	viewport_size = get_viewport_rect().size
@@ -27,11 +31,11 @@ func _ready():
 	
 func _process(_delta):
 	if velocity.y > 0:
-		if animator.current_animation != "fall":
-			animator.play("fall")
+		if animator.current_animation != skin_fall:
+			animator.play(skin_fall)
 	elif velocity.y < 0:
-		if animator.current_animation != "jump":
-			animator.play("jump")
+		if animator.current_animation != skin_jump:
+			animator.play(skin_jump)
 
 func _physics_process(_delta):
 	velocity.y += gravity
@@ -71,3 +75,10 @@ func die():
 		dead = true
 		died.emit()
 		SoundFX.play("Fall")
+
+func use_new_skin():
+	skin_jump = "jump_red"
+	skin_fall = "fall_red"
+	
+	if sprite:
+		sprite.texture = preload("res://assets/textures/character/Skin2Idle.png")

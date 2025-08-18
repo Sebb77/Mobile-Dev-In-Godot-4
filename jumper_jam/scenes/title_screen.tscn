@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://v3hfoal1onx4"]
+[gd_scene load_steps=10 format=3 uid="uid://v3hfoal1onx4"]
 
 [ext_resource type="Script" path="res://scripts/base_screen.gd" id="1_of61h"]
 [ext_resource type="Texture2D" uid="uid://bogsbw4ygpdya" path="res://assets/textures/ui/BigLogo.png" id="1_ol0du"]
 [ext_resource type="PackedScene" uid="uid://bl0cmf2yl5xar" path="res://scenes/screen_button.tscn" id="2_rhnfx"]
 [ext_resource type="Texture2D" uid="uid://c41i3l4m1o46i" path="res://assets/textures/ui/PlayBtn.png" id="3_wnwvr"]
+[ext_resource type="Texture2D" uid="uid://cwrmeyjkvh5l5" path="res://assets/textures/ui/Box01.png" id="5_eemsk"]
 
 [sub_resource type="Animation" id="Animation_fy5qd"]
 length = 0.001
@@ -17,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-101.5, 50)]
+"values": [Vector2(148.5, 528)]
 }
 
 [sub_resource type="Animation" id="Animation_io484"]
@@ -34,7 +35,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-101.5, 50), Vector2(-101.5, 65)]
+"values": [Vector2(148.5, 535), Vector2(148.5, 500)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_177fw"]
@@ -42,6 +43,10 @@ _data = {
 "RESET": SubResource("Animation_fy5qd"),
 "animate_play_button": SubResource("Animation_io484")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_n3qe3"]
+font_size = 36
+font_color = Color(0, 0, 0, 1)
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -70,15 +75,9 @@ libraries = {
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -105,10 +104,43 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -101.5
-offset_top = 50.0
-offset_right = 141.5
-offset_bottom = 290.0
+offset_left = -121.5
+offset_top = 48.0
+offset_right = 121.5
+offset_bottom = 288.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_wnwvr")
+
+[node name="TitleShop" parent="Control" instance=ExtResource("2_rhnfx")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -94.0
+offset_right = 133.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("5_eemsk")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Control/TitleShop"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -25.5
+offset_right = 48.5
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "SHOP"
+label_settings = SubResource("LabelSettings_n3qe3")
